@@ -27,6 +27,7 @@ function Shell({ onLogout }) {
   const [toast, setToast] = useState(null);
   const [dlg, setDlg] = useState(null);
   const [vw, setVw] = useState(null);
+  const [open, setOpen] = useState(false);
   const show = (msg, error) => {
     const t = { msg, error };
     setToast(t);
@@ -40,15 +41,20 @@ function Shell({ onLogout }) {
   const answer = (v) => { dlg.resolve(v); setDlg(null); };
   return (
     <div className="shell">
-      <nav>
-        <div className="brand"><Icon name="celebration" size={18} /><strong>TE Decor Admin</strong></div>
-        <div className="links">
-          {pages.map(([to, label, , icon, on]) => (
-            <NavLink key={to} to={to} end>{({ isActive }) => <><Icon name={isActive ? on : icon} />{label}</>}</NavLink>
-          ))}
-        </div>
-        <button className="out" onClick={onLogout}><Icon name="logout" size={17} />Logout</button>
-      </nav>
+      <div className={open ? 'side open' : 'side'}>
+        <nav>
+          <div className="brand"><Icon name="celebration" size={18} /><strong>TE Decor Admin</strong></div>
+          <div className="links">
+            {pages.map(([to, label, , icon, on]) => (
+              <NavLink key={to} to={to} end onClick={() => setOpen(false)}>{({ isActive }) => <><Icon name={isActive ? on : icon} />{label}</>}</NavLink>
+            ))}
+          </div>
+          <button className="out" onClick={onLogout}><Icon name="logout" size={17} />Logout</button>
+        </nav>
+      </div>
+      <button className="strip" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <Icon name={open ? 'chevron_left' : 'chevron_right'} size={20} />
+      </button>
       <main><Outlet context={ctx} /></main>
       {toast && <div role="status" className={toast.error ? 'toast bad' : 'toast'}><Icon name={toast.error ? 'error_outline' : 'check_circle_outline'} />{toast.msg}</div>}
       {dlg && (
