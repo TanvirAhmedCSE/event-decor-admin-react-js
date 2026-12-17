@@ -49,7 +49,7 @@ export default function Login({ onLogin }) {
   return (
     <div className="lw"><div className="lbox">
       <div className="mark"><Icon name="admin_panel_settings" /></div>
-      <h1>Event Decorator Admin</h1>
+      <h1>TE Decor Admin</h1>
       <p className="sub" style={{ marginTop: 0 }}>Manage packages, bookings & requests</p>
       <form key={mode} className="card login" onSubmit={submit}>
         <h2>{title}</h2>

@@ -41,7 +41,7 @@ function Shell({ onLogout }) {
   return (
     <div className="shell">
       <nav>
-        <div className="brand"><Icon name="celebration" size={18} /><strong>Event Decorator Admin</strong></div>
+        <div className="brand"><Icon name="celebration" size={18} /><strong>TE Decor Admin</strong></div>
         <div className="links">
           {pages.map(([to, label, , icon, on]) => (
             <NavLink key={to} to={to} end>{({ isActive }) => <><Icon name={isActive ? on : icon} />{label}</>}</NavLink>
