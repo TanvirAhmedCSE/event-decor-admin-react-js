@@ -181,3 +181,13 @@ main{padding:16px}
 .co{flex-direction:column}
 .head{flex-wrap:wrap;gap:12px}
 }
+
+/* desktop/tablet collapse */
+.collapse,.topbar{display:none}
+@media(min-width:800px){
+.side{overflow:visible;z-index:20;transition:margin-left .22s ease-out}
+.side.off{margin-left:-224px}
+.collapse{display:flex;position:absolute;top:50%;right:-16px;transform:translateY(-50%);width:32px;height:32px;padding:0;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.topbar{display:block;margin-bottom:14px}
+.menu{width:40px;height:40px;padding:0;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+}

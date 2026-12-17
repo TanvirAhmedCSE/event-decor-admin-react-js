@@ -28,6 +28,7 @@ function Shell({ onLogout }) {
   const [dlg, setDlg] = useState(null);
   const [vw, setVw] = useState(null);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const show = (msg, error) => {
     const t = { msg, error };
     setToast(t);
@@ -41,7 +42,7 @@ function Shell({ onLogout }) {
   const answer = (v) => { dlg.resolve(v); setDlg(null); };
   return (
     <div className="shell">
-      <div className={open ? 'side open' : 'side'}>
+      <div className={`side${open ? ' open' : ''}${hidden ? ' off' : ''}`}>
         <nav>
           <div className="brand"><Icon name="celebration" size={18} /><strong>TE Decor Admin</strong></div>
           <div className="links">
@@ -51,11 +52,23 @@ function Shell({ onLogout }) {
           </div>
           <button className="out" onClick={onLogout}><Icon name="logout" size={17} />Logout</button>
         </nav>
+        <button className="collapse" onClick={() => setHidden(true)} aria-label="Hide sidebar">
+          <Icon name="chevron_left" size={20} />
+        </button>
       </div>
       <button className="strip" onClick={() => setOpen(!open)} aria-label="Toggle menu">
         <Icon name={open ? 'chevron_left' : 'chevron_right'} size={20} />
       </button>
-      <main><Outlet context={ctx} /></main>
+      <main>
+        {hidden && (
+          <div className="topbar">
+            <button className="menu" onClick={() => setHidden(false)} aria-label="Show sidebar">
+              <Icon name="menu" size={22} />
+            </button>
+          </div>
+        )}
+        <Outlet context={ctx} />
+      </main>
       {toast && <div role="status" className={toast.error ? 'toast bad' : 'toast'}><Icon name={toast.error ? 'error_outline' : 'check_circle_outline'} />{toast.msg}</div>}
       {dlg && (
         <Dialog title={dlg.title} onClose={() => answer(false)}>
