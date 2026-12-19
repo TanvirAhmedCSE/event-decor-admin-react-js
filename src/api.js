@@ -1,4 +1,6 @@
-export const BASE = import.meta.env.VITE_API_URL || 'https://event-decor-backend-nestjs.onrender.com';
+// export const BASE = import.meta.env.VITE_API_URL || 'https://event-decor-backend-nestjs.onrender.com';
+
+export const BASE = import.meta.env.VITE_API_URL || 'https://event-decor-backend.onrender.com';
 
 export const session = {
   get: () => { try { return JSON.parse(localStorage.getItem('admin_session')); } catch { return null; } },
