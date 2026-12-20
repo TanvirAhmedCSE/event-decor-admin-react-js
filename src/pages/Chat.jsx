@@ -65,7 +65,7 @@ export default function Chat() {
 
   return (
     <Page title="Chat" sub="Conversations with customers">
-      <div className="chat">
+      <div className={active ? 'chat has-active' : 'chat'}>
         <aside className="card">
           <div className="search">
             <div className="inp"><Icon name="search" /><input placeholder="Search name or phone..." value={search} onChange={(e) => setSearch(e.target.value)} /></div>
@@ -73,18 +73,21 @@ export default function Chat() {
           <div className="threads">
             {!threads && !err ? <div className="mid"><Spin /></div>
               : err ? <p className="err" style={{ padding: 14 }}>{err}</p>
-              : shown.length === 0 ? <div className="mid"><p className="muted">{threads.length ? 'No matches found' : 'No conversations yet'}</p></div>
-              : shown.map(({ customer: c, lastMessage: m }) => (
-                <button key={c.id} className={active?.id === c.id ? 'thread on' : 'thread'} onClick={() => open(c)}>
-                  <Avatar url={c.avatarUrl} name={c.name ?? '?'} on={active?.id === c.id} />
-                  <div><b>{c.name ?? '-'}</b>{(m?.text || m?.imageUrl) && <small>{m.text || '[Image]'}</small>}</div>
-                </button>
-              ))}
+                : shown.length === 0 ? <div className="mid"><p className="muted">{threads.length ? 'No matches found' : 'No conversations yet'}</p></div>
+                  : shown.map(({ customer: c, lastMessage: m }) => (
+                    <button key={c.id} className={active?.id === c.id ? 'thread on' : 'thread'} onClick={() => open(c)}>
+                      <Avatar url={c.avatarUrl} name={c.name ?? '?'} on={active?.id === c.id} />
+                      <div><b>{c.name ?? '-'}</b>{(m?.text || m?.imageUrl) && <small>{m.text || '[Image]'}</small>}</div>
+                    </button>
+                  ))}
           </div>
         </aside>
         <section className="card">
           {active && (
             <div className="chead">
+              <button type="button" className="icon back" onClick={() => { activeId.current = null; setActive(null); setMessages([]); }} aria-label="Back to chats">
+                <Icon name="arrow_back" size={22} />
+              </button>
               <Avatar url={active.avatarUrl} name={active.name ?? '?'} />
               <div><h3>{active.name ?? '-'}</h3>{active.phone && <p className="muted">{active.phone}</p>}</div>
             </div>

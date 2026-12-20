@@ -211,3 +211,11 @@ main{padding:16px}
 .collapse{display:none}
 .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:15}
 }
+
+/* chat: mobile e list <-> conversation */
+.back{display:none}
+@media(max-width:700px){
+.chat.has-active aside.card{display:none}
+.chat.has-active section.card{height:calc(100vh - 170px);min-height:420px}
+.back{display:inline-flex}
+}
