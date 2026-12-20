@@ -204,9 +204,10 @@ main{padding:16px}
 .menu{width:40px;height:40px;padding:0;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .backdrop{display:none}
 
-/* mobile */
+/* mobile: sidebar */
 @media(max-width:799px){
 .side{position:fixed;left:0;top:0;transition:transform .22s ease-out}
 .side.off{margin-left:0;transform:translateX(-100%)}
+.collapse{display:none}
 .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:15}
 }
