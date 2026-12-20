@@ -23,12 +23,13 @@ const pages = [
   ['/analytics', 'Analytics', Analytics, 'bar_chart', 'bar_chart'],
 ];
 
+const isMobile = () => window.innerWidth < 800;
+
 function Shell({ onLogout }) {
   const [toast, setToast] = useState(null);
   const [dlg, setDlg] = useState(null);
   const [vw, setVw] = useState(null);
-  const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(isMobile); // mobile e shurute hidden
   const show = (msg, error) => {
     const t = { msg, error };
     setToast(t);
@@ -42,12 +43,14 @@ function Shell({ onLogout }) {
   const answer = (v) => { dlg.resolve(v); setDlg(null); };
   return (
     <div className="shell">
-      <div className={`side${open ? ' open' : ''}${hidden ? ' off' : ''}`}>
+      <div className={`side${hidden ? ' off' : ''}`}>
         <nav>
           <div className="brand"><Icon name="celebration" size={18} /><strong>TE Decor Admin</strong></div>
           <div className="links">
             {pages.map(([to, label, , icon, on]) => (
-              <NavLink key={to} to={to} end onClick={() => setOpen(false)}>{({ isActive }) => <><Icon name={isActive ? on : icon} />{label}</>}</NavLink>
+              <NavLink key={to} to={to} end onClick={() => isMobile() && setHidden(true)}>
+                {({ isActive }) => <><Icon name={isActive ? on : icon} />{label}</>}
+              </NavLink>
             ))}
           </div>
           <button className="out" onClick={onLogout}><Icon name="logout" size={17} />Logout</button>
@@ -56,9 +59,7 @@ function Shell({ onLogout }) {
           <Icon name="chevron_left" size={20} />
         </button>
       </div>
-      <button className="strip" onClick={() => setOpen(!open)} aria-label="Toggle menu">
-        <Icon name={open ? 'chevron_left' : 'chevron_right'} size={20} />
-      </button>
+      {!hidden && <div className="backdrop" onClick={() => setHidden(true)} />}
       <main>
         {hidden && (
           <div className="topbar">
