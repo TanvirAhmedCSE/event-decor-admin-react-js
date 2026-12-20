@@ -144,7 +144,7 @@ export function Gallery() {
         <div style={{ marginBottom: 18 }}><Images max={20} /></div>
         <Submit busy={busy} w={140}>Upload</Submit>
       </form>
-      <Table title="All Images" icon="image" empty="No images yet" head={['Image', 'Category', 'Caption', 'Actions']} rows={list.map((g, i) => (
+      <Table full title="All Images" icon="image" empty="No images yet" head={['Image', 'Category', 'Caption', 'Actions']} rows={list.map((g, i) => (
         <tr key={g.id}>
           <td><Thumb src={g.imageUrl} group={urls} at={i} /></td>
           <td>{catLabel(g.category, cats)}</td>

@@ -70,6 +70,8 @@ select{appearance:none;padding-right:36px;background:var(--muted) url("data:imag
 /* tables */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;text-align:left}
+table.full{width:100%}
+th:first-child,td:first-child{width:1%}
 th{height:56px;padding:0 28px;background:var(--muted);font:600 11px Arial;letter-spacing:.2px;color:#000;white-space:nowrap}
 td{height:48px;padding:0 28px;border-bottom:1px solid var(--divider);vertical-align:middle;white-space:nowrap}
 th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:24px}

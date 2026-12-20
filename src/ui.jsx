@@ -66,11 +66,11 @@ export function Page({ title, sub, state, action, tall, gap = 18, children }) {
   );
 }
 
-export const Table = ({ head, rows, empty, icon, title }) => (
+export const Table = ({ head, rows, empty, icon, title, full }) => (
   <div className="card">
     {title && <h3>{title}</h3>}
     {rows.length === 0 ? <div className="empty"><Icon name={icon} size={26} /><p>{empty}</p></div> : (
-      <div className="scroll"><table><thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>
+      <div className="scroll"><table className={full ? 'full' : ''}><thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>
     )}
   </div>
 );
