@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { BASE, api, session } from '../api';
-import { Avatar, Icon, Page, Spin, useToast, useViewer } from '../ui';
+import { Avatar, Icon, Spin, useToast, useViewer } from '../ui';
 
 export default function Chat() {
   const toast = useToast();
@@ -33,6 +33,7 @@ export default function Chat() {
     return () => s.disconnect();
   }, []);
 
+  // Keep the newest message in view
   useEffect(() => { bottom.current?.scrollIntoView({ block: 'nearest' }); }, [messages]);
 
   async function open(customer) {
@@ -45,6 +46,13 @@ export default function Chat() {
       if (activeId.current === customer.id) setMessages(list);
     } catch (e) { toast(e.message, true); }
     finally { if (activeId.current === customer.id) setLoadingMsgs(false); }
+  }
+
+  // Go back to the conversation list (used by the mobile back button)
+  function close() {
+    activeId.current = null;
+    setActive(null);
+    setMessages([]);
   }
 
   function send(e) {
@@ -64,7 +72,12 @@ export default function Chat() {
   const shown = (threads ?? []).filter(({ customer: c }) => `${c.name} ${c.phone ?? ''}`.toLowerCase().includes(q));
 
   return (
-    <Page title="Chat" sub="Conversations with customers">
+    <div className="chat-page">
+      {/* Title is hidden on mobile via CSS */}
+      <div className="chat-title">
+        <h1>Chat</h1>
+        <p className="sub">Conversations with customers</p>
+      </div>
       <div className={active ? 'chat has-active' : 'chat'}>
         <aside className="card">
           <div className="search">
@@ -82,39 +95,34 @@ export default function Chat() {
                   ))}
           </div>
         </aside>
-        <section className="card">
-          {active && (
+        {/* Conversation panel only renders when a chat is selected */}
+        {active && (
+          <section className="card">
             <div className="chead">
-              <button type="button" className="icon back" onClick={() => { activeId.current = null; setActive(null); setMessages([]); }} aria-label="Back to chats">
+              <button type="button" className="icon back" onClick={close} aria-label="Back to chats">
                 <Icon name="arrow_back" size={22} />
               </button>
               <Avatar url={active.avatarUrl} name={active.name ?? '?'} />
               <div><h3>{active.name ?? '-'}</h3>{active.phone && <p className="muted">{active.phone}</p>}</div>
             </div>
-          )}
-          {!active ? (
-            <div className="msgs sel"><div>
-              <div className="selbox"><Icon name="chat_bubble_outline" /></div>
-              <h3 style={{ marginBottom: 4 }}>Select a conversation</h3>
-              <p className="muted">Pick a customer from the list to view messages</p>
-            </div></div>
-          ) : loadingMsgs ? <div className="msgs sel"><Spin /></div> : (
-            <div className="msgs">
-              {messages.map((m) => (
-                <div key={m.id} className={m.senderId === me ? 'bubble mine' : 'bubble'}>
-                  {m.text && <div>{m.text}</div>}
-                  {m.imageUrl && <img src={m.imageUrl} alt="" onClick={() => view([m.imageUrl])} />}
-                </div>
-              ))}
-              <div ref={bottom} />
-            </div>
-          )}
-          <form className="send" onSubmit={send}>
-            <input name="text" placeholder="Type a message..." autoComplete="off" disabled={!active} />
-            <button className="primary" disabled={!active || sending}>{sending ? <Spin cls="w" /> : <Icon name="send" />}</button>
-          </form>
-        </section>
+            {loadingMsgs ? <div className="msgs sel"><Spin /></div> : (
+              <div className="msgs">
+                {messages.map((m) => (
+                  <div key={m.id} className={m.senderId === me ? 'bubble mine' : 'bubble'}>
+                    {m.text && <div>{m.text}</div>}
+                    {m.imageUrl && <img src={m.imageUrl} alt="" onClick={() => view([m.imageUrl])} />}
+                  </div>
+                ))}
+                <div ref={bottom} />
+              </div>
+            )}
+            <form className="send" onSubmit={send}>
+              <input name="text" placeholder="Type a message..." autoComplete="off" />
+              <button className="primary" disabled={sending}>{sending ? <Spin cls="w" /> : <Icon name="send" />}</button>
+            </form>
+          </section>
+        )}
       </div>
-    </Page>
+    </div>
   );
 }
