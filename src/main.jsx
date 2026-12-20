@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
 import { session } from './api';
 import Login from './pages/Login';
 import { Dashboard, Analytics } from './pages/Stats';
@@ -26,7 +26,6 @@ const pages = [
 const isMobile = () => window.innerWidth < 800;
 
 function Shell({ onLogout }) {
-  const { pathname } = useLocation();
   const [toast, setToast] = useState(null);
   const [dlg, setDlg] = useState(null);
   const [vw, setVw] = useState(null);
@@ -61,8 +60,7 @@ function Shell({ onLogout }) {
         </button>
       </div>
       {!hidden && <div className="backdrop" onClick={() => setHidden(true)} />}
-      {/* "is-chat" lets CSS hide the menu button and title on the mobile chat page */}
-      <main className={pathname === '/chat' ? 'is-chat' : ''}>
+      <main>
         {hidden && (
           <div className="topbar">
             <button className="menu" onClick={() => setHidden(false)} aria-label="Show sidebar">
