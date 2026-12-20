@@ -136,9 +136,9 @@ th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padd
 .msg{display:flex;gap:6px;margin-top:10px;font-size:13px}.msg .mi{font-size:16px}
 
 /* chat */
-.chat{display:flex;gap:16px;height:580px}
-.chat .card{margin:0;padding:0;height:580px;overflow:hidden;display:flex;flex-direction:column}
-.chat aside{width:280px;flex:none}.chat section{flex:1;min-width:0}
+.chat{display:block}
+.chat .card{margin:0;padding:0;height:calc(100dvh - 170px);min-height:420px;overflow:hidden;display:flex;flex-direction:column}
+.chat aside{width:100%}.chat section{width:100%}
 .search{padding:12px;border-bottom:1px solid var(--divider)}.search input{padding:10px 14px 10px 46px}
 .threads{flex:1;min-height:0;overflow:auto}
 .mid{height:100%;display:grid;place-items:center}
@@ -155,7 +155,6 @@ th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padd
 .bubble.mine{margin-left:auto;background:var(--primary);color:#fff;border-radius:14px 14px 4px 14px}
 .bubble img{display:block;width:200px;margin-top:6px;border-radius:10px;cursor:pointer}
 .send{display:flex;gap:10px;padding:12px;border-top:1px solid var(--divider)}.send button{height:46px}.send .mi{font-size:18px}
-.back{display:none}
 
 /* sidebar (desktop: sticky, collapsible) */
 .side{position:sticky;top:0;height:100vh;flex:none;width:224px;z-index:20;transition:margin-left .22s ease-out}
@@ -180,18 +179,17 @@ main{padding:16px}
 .backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:15}
 }
 
+/* Chat: one screen at a time (list OR conversation), on all screen sizes */
+.chat.has-active aside.card{display:none}
+
 @media(max-width:700px){
 .two,.r2{grid-template-columns:1fr}
 
-.back{display:inline-flex}
-
-/* List screen: keep the menu button and title, normal page padding */
-.chat:not(.has-active){display:block;height:auto}
-.chat:not(.has-active) aside.card{width:100%;height:calc(100dvh - 150px);min-height:360px}
+/* List screen: full width, no card chrome */
+.chat:not(.has-active) aside.card{height:calc(100dvh - 150px);min-height:360px}
 
 /* Conversation screen: Messenger style, fixed full screen */
-.chat.has-active{position:fixed;inset:0;z-index:25;height:100dvh;gap:0;background:var(--bg)}
-.chat.has-active aside.card{display:none}
+.chat.has-active{position:fixed;inset:0;z-index:25;height:100dvh;background:var(--bg)}
 .chat.has-active section.card{height:100dvh;border-radius:0;border:0;box-shadow:none}
 .chat.has-active .msgs{overscroll-behavior:contain}
 }
