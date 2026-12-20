@@ -24,6 +24,9 @@ nav{width:224px;height:100%;display:flex;flex-direction:column;background:var(--
 .brand .mi{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--dark);display:grid;place-items:center;font-size:18px;flex:none}
 .brand strong{font-size:16px;letter-spacing:.2px;color:#fff}
 .links{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:3px}
+/* Hide the scrollbar but keep scrolling */
+.links{scrollbar-width:none;-ms-overflow-style:none}
+.links::-webkit-scrollbar{display:none}
 .links a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#B6A2AB;font-weight:500;text-decoration:none}
 .links a:hover{background:rgba(255,255,255,.08)}
 .links a.active{background:#543240;color:#fff;font-weight:700}
